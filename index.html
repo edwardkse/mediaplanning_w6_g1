@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group Activity: Media-to-Mind (Interactive Worksheet)</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f9;
+      --text: #18202c;
+      --muted: #5a677a;
+      --border: #dce2ec;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 28px 20px;
+      border-bottom: 4px solid #60a5fa;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #dbeafe;
+      max-width: 680px;
+      font-size: 0.98rem;
+    }
+
+    .progress-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      min-width: 230px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #34d399;
+      transition: width 0.25s ease;
+    }
+
+    .scenario-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: -22px auto 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
+    }
+
+    .scenario-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0px;
+      align-items: center;
+      flex: 1 1 540px;
+    }
+
+    select, button, input[type="text"] {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+    }
+
+    select {
+      background: var(--surface);
+      color: var(--text);
+      min-width: 270px;
+      flex: 1 1 320px;
+    }
+
+    button {
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: var(--primary-hover); }
+
+    button.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button.secondary:hover { background: var(--surface-alt); }
+
+    button.danger {
+      background: #fff;
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    button.danger:hover { background: #fef2f2; }
+
+    .save-status {
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .tab-count {
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.06rem;
+    }
+
+    .prompt-text {
+      color: var(--muted);
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.93rem;
+      resize: vertical;
+      background: #fcfdff;
+    }
+
+    textarea:focus, input[type="text"]:focus, select:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--primary);
+    }
+
+    details.tips {
+      background: var(--surface-alt);
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    details.tips summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .scenario-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .scenario-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fafbfd;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .scenario-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .scenario-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .summary-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      max-height: 520px;
+      overflow: auto;
+      margin-top: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media print {
+      header, .scenario-bar, nav.tabs, .action-row, details.tips, button {
+        display: none !important;
+      }
+      .section-panel {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-top">
+      <div>
+        <h1>Group Activity: Media-to-Mind</h1>
+        <p class="subtitle">
+          Pitch a cross-channel media strategy for your assigned scenario. Every channel must perform a distinct job and connect directly to how your buyer thinks, feels, and decides.
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="scenario-bar">
+      <div class="scenario-controls" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; flex:1 1 520px;">
+        <div style="display:flex; align-items:center; gap:6px; flex:1 1 260px;">
+          <label for="scenarioSelect" class="field-label" style="margin:0; white-space:nowrap;">Scenario</label>
+          <select id="scenarioSelect" style="width:100%; min-width:0; padding:7px 10px;"></select>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px; flex:1 1 220px;">
+          <label for="teamMembers" class="field-label" style="margin:0; white-space:nowrap;">Members</label>
+          <input type="text" id="teamMembers" data-key="team_members" placeholder="e.g., Alex, Priya, Sam, Jordan" style="width:100%; padding:7px 10px;" />
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <span class="save-status" id="saveStatus">Auto-saved</span>
+        <button type="button" class="danger" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Activity Sections">
+      <a class="tab-btn active" href="#overview" role="tab" data-tab="overview">Overview</a>
+      <a class="tab-btn" href="#part1" role="tab" data-tab="part1">Part 1: Roles of Media</a>
+      <a class="tab-btn" href="#part2a" role="tab" data-tab="part2a">Part 2A: Internal</a>
+      <a class="tab-btn" href="#part2b" role="tab" data-tab="part2b">Part 2B: External</a>
+      <a class="tab-btn" href="#part3" role="tab" data-tab="part3">Part 3: Drivers</a>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section class="section-panel active" id="panel-overview">
+      <div class="card">
+        <div class="badge">Team Setup</div>
+        <h2>Media Planning Team Brief</h2>
+        <p class="prompt-text">
+          Select a scenario below
+        </p>
+
+        <div class="scenario-list" id="scenarioCards"></div>
+      </div>
+    </section>
+
+    <!-- PART 1 -->
+    <section class="section-panel" id="panel-part1">
+      <div class="card">
+        <div class="badge">Part 1</div>
+        <h2>Map the Roles of Media in Advertising</h2>
+        <p class="prompt-text">
+          Assign <strong>one channel</strong> to each distinct role below. Explain why it fits the buyer's mindset at that stage.
+        </p>
+      </div>
+      <div id="part1Container"></div>
+    </section>
+
+    <!-- PART 2A -->
+    <section class="section-panel" id="panel-part2a">
+      <div class="card">
+        <div class="badge">Part 2A</div>
+        <h2>Consumer Behaviour Lens — Internal Factors</h2>
+        <p class="prompt-text">Diagnose all 5 internal psychological factors for your assigned scenario.</p>
+      </div>
+      <div id="part2aContainer"></div>
+    </section>
+
+    <!-- PART 2B -->
+    <section class="section-panel" id="panel-part2b">
+      <div class="card">
+        <div class="badge">Part 2B</div>
+        <h2>Consumer Behaviour Lens — External Factors</h2>
+        <p class="prompt-text">Diagnose all 6 external environmental and social factors for your assigned scenario.</p>
+      </div>
+      <div id="part2bContainer"></div>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="section-panel" id="panel-part3">
+      <div class="card">
+        <div class="badge">Part 3</div>
+        <h2>Decision Drivers</h2>
+        <p class="prompt-text">Map out what actually moves your buyer to act—or causes them to stall.</p>
+      </div>
+      <div id="part3Container"></div>
+    </section>
+  </main>
+
+  <script>
+    const SCENARIOS = [
+      "1. Budget-conscious Gen Z consumers deciding on a daily iced coffee.",
+      "2. First-time parents shopping for a stroller/car-seat bundle.",
+      "3. Mid-career professionals considering switching to an EV or hybrid.",
+      "4. Fitness-curious young adults evaluating a smart wearable or gym membership.",
+      "5. Young Working Adults deciding on an affordable weekend staycation.",
+      "6. Budget-savvy students considering switching a skincare brand."
+    ];
+
+    const CHANNEL_OPTIONS = [
+      "", "TikTok / Short-form Video", "Instagram Reels / Stories", "YouTube (Long-form / Shorts)",
+      "Reddit / Niche Forums", "Podcasts", "Search Ads (SEM / SEO)", "Retail / App / Checkout",
+      "Email / CRM / Push", "Loyalty / Referral Program", "Out-of-Home (OOH / Transit)",
+      "Creator / Influencer Partnerships", "Review Sites / Comparison Hubs", "Other"
+    ];
+
+    const PART1_ITEMS = [
+      {
+        id: "p1_reach",
+        role: "1. Reach & Awareness",
+        desc: "How do people first notice you? Introduces the category/brand and builds mental availability at scale when the buyer isn't actively searching yet.",
+        tip: "Pick a high-reach, low-friction discovery channel that interrupts passive scrolling or commuting."
+      },
+      {
+        id: "p1_education",
+        role: "2. Education & Framing",
+        desc: "How do you explain why it matters? Explains trade-offs, compares options, builds credibility, and shows how the product works.",
+        tip: "Choose a format with enough time/space for side-by-side comparisons, demos, or explainers."
+      },
+      {
+        id: "p1_proof",
+        role: "3. Social Proof & Trust",
+        desc: "Why should they believe you? Reduces perceived risk through peer validation, creators, experts, or community norms.",
+        tip: "Highlight authentic voices your buyer actually trusts rather than polished brand claims."
+      },
+      {
+        id: "p1_activation",
+        role: "4. Activation & Conversion",
+        desc: "Where do they actually take action? Captures high-intent demand and makes it fast and easy to buy, sign up, or book.",
+        tip: "Minimize steps, clarify pricing/bundles, and match the exact moment of intent."
+      },
+      {
+        id: "p1_retention",
+        role: "5. Retention & Habit",
+        desc: "How do you keep them coming back? Reinforces post-purchase satisfaction, usage rituals, and advocacy.",
+        tip: "Address early buyer's remorse, build a repeatable routine, and incentivize referrals."
+      }
+    ];
+
+    const PART2A_ITEMS = [
+      {
+        id: "p2a_motivation",
+        role: "1. Motivation and Needs",
+        desc: "What deeper need is driving this purchase? Name the primary functional need and the underlying personal/psychological want.",
+        fields: [
+          { key: "func", label: "Primary Functional Need" },
+          { key: "want", label: "Underlying Personal / Identity Want" }
+        ],
+        tip: "Example pairing: saving money on commutes (functional) + feeling smart/capable (personal)."
+      },
+      {
+        id: "p2a_perception",
+        role: "2. Perception and Attention",
+        desc: "How does this buyer filter out ads? Identify one cue that grabs attention and one thing they are sceptical of or ignore.",
+        fields: [
+          { key: "cue", label: "Attention-Grabbing Cue" },
+          { key: "skeptic", label: "Sceptical Of / Tunes Out" }
+        ],
+        tip: "Think about visual hooks, native pacing, overused buzzwords, or fake-looking sponsorships."
+      },
+      {
+        id: "p2a_learning",
+        role: "3. Learning and Attitudes",
+        desc: "What past experiences, habits, or beliefs already exist? State one attitude or habit your media must reinforce or challenge.",
+        fields: [
+          { key: "attitude", label: "Existing Attitude / Habit" },
+          { key: "strategy", label: "Reinforce or Challenge & Why" }
+        ],
+        tip: "Be explicit about whether you are riding an existing habit or breaking an old myth."
+      },
+      {
+        id: "p2a_personality",
+        role: "4. Personality Traits",
+        desc: "Name 2 enduring personality traits and explain how they dictate which media format works best.",
+        fields: [
+          { key: "traits", label: "2 Personality Traits" },
+          { key: "format", label: "Best Media Format & Rationale" }
+        ],
+        tip: "E.g., risk-averse planner -> structured comparisons; low-effort pragmatist -> quick visual demos."
+      },
+      {
+        id: "p2a_emotions",
+        role: "5. Emotions",
+        desc: "Name the dominant emotion right before buying and explain how your media shifts them from hesitant to confident.",
+        fields: [
+          { key: "emotion", label: "Dominant Pre-Purchase Emotion" },
+          { key: "shift", label: "Message Shift (Hesitant → Confident)" }
+        ],
+        tip: "Consider anxiety, FOMO, guilt, excitement, frustration, or pride."
+      }
+    ];
+
+    const PART2B_ITEMS = [
+      { id: "p2b_culture", role: "1. Culture and Subculture", desc: "Name one cultural norm or subculture cue that your creative message or media channel should reflect." },
+      { id: "p2b_family", role: "2. Family Dynamics", desc: "Identify the key household voice(s) beyond the primary buyer and how your media reaches or reassures them." },
+      { id: "p2b_peer", role: "3. Peer Influence", desc: "Describe one way peers spread awareness or social proof (e.g., group chats, links, referrals, word-of-mouth)." },
+      { id: "p2b_class", role: "4. Social Class", desc: "State how socio-economic context shapes price sensitivity and which platforms/tones feel credible." },
+      { id: "p2b_reference", role: "5. Reference Groups", desc: "Name one specific reference group that could act as a trusted voice in your Social Proof & Trust channel." },
+      { id: "p2b_context", role: "6. Situational Context", desc: "Pinpoint the exact moment, place, device, or state of mind where your media touchpoint should appear." }
+    ];
+
+    const PART3_ITEMS = [
+      { id: "p3_trigger", role: "1. The Trigger", desc: "One specific real-world catalyst that moves the buyer from ignoring the category to actively seeking a solution." },
+      { id: "p3_evaluation", role: "2. Evaluation", desc: "Top 2–3 practical or emotional trade-offs they weigh to decide who wins (e.g., cost-per-use vs. convenience)." },
+      { id: "p3_friction", role: "3. The #1 Friction Point", desc: "Single biggest objection or hassle—and which Part 1 media role/channel directly solves or reduces it." }
+    ];
+
+    const STORAGE_KEY = "media_to_mind_v1";
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { scenarioIndex: 0, data: {} };
+      } catch {
+        return { scenarioIndex: 0, data: {} };
+      }
+    }
+
+    let state = loadState();
+
+    function getScenarioData() {
+      const key = String(state.scenarioIndex);
+      if (!state.data[key]) state.data[key] = {};
+      return state.data[key];
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const el = document.getElementById("saveStatus");
+      el.textContent = "Saved";
+      updateCounts();
+    }
+
+    function renderScenarioSelector() {
+      const select = document.getElementById("scenarioSelect");
+      if (select) {
+        select.innerHTML = SCENARIOS.map((s, i) => `<option value="${i}">${s}</option>`).join("");
+        select.value = String(state.scenarioIndex);
+        if (!select.dataset.bound) {
+          select.dataset.bound = "true";
+          select.addEventListener("change", () => {
+            state.scenarioIndex = Number(select.value);
+            saveState();
+            hydrateInputs();
+            renderScenarioSelector();
+          });
+        }
+      }
+
+      const cards = document.getElementById("scenarioCards");
+      cards.innerHTML = SCENARIOS.map((s, i) => `
+        <div class="scenario-item" style="cursor:default;">
+          <div class="badge" style="margin-bottom:6px;">Scenario ${i + 1}</div>
+          <div style="font-weight:600; font-size:0.93rem;">${s.replace(/^\d+\.\s*/, "")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1Container");
+      const optionsHtml = CHANNEL_OPTIONS.map(c => `<option value="${c}">${c || "Select a primary channel..."}</option>`).join("");
+      container.innerHTML = PART1_ITEMS.map(item => `
+        <div class="card">
+          <div class="card-header">
+            <h3>${item.role}</h3>
+            <span class="badge">Channel Mapping</span>
+          </div>
+          <p class="prompt-text">${item.desc}</p>
+          <details class="tips"><summary>Planning Tip</summary>${item.tip}</details>
+          <div class="grid-2">
+            <div>
+              <label class="field-label">Assigned Channel</label>
+              <select data-key="${item.id}_channel" style="width:100%; min-width:0;">${optionsHtml}</select>
+            </div>
+            <div>
+              <label class="field-label">Specific Format / Placement</label>
+              <input type="text" data-key="${item.id}_format" placeholder="e.g., 15s vertical ad, pinned comparison thread" style="width:100%;" />
+            </div>
+          </div>
+          <label class="field-label">Why this channel fits the buyer's mindset</label>
+          <textarea data-key="${item.id}_rationale" placeholder="Connect the channel to how your buyer thinks, feels, or decides..."></textarea>
+        </div>
+      `).join("");
+    }
+
+    function renderFactorCards(containerId, items, badgeText) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map(item => {
+        const subFields = item.fields ? `
+          <div class="grid-2">
+            ${item.fields.map(f => `
+              <div>
+                <label class="field-label">${f.label}</label>
+                <input type="text" data-key="${item.id}_${f.key}" style="width:100%;" />
+              </div>
+            `).join("")}
+          </div>
+        ` : "";
+        const tipHtml = item.tip ? `<details class="tips"><summary>Prompt Tip</summary>${item.tip}</details>` : "";
+        return `
+          <div class="card">
+            <div class="card-header">
+              <h3>${item.role}</h3>
+              <span class="badge">${badgeText}</span>
+            </div>
+            <p class="prompt-text">${item.desc}</p>
+            ${tipHtml}
+            ${subFields}
+            <label class="field-label">Diagnosis & Media Implication</label>
+            <textarea data-key="${item.id}_notes" placeholder="Write your team's diagnosis and how it shapes your pitch..."></textarea>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function hydrateInputs() {
+      const d = getScenarioData();
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const k = el.dataset.key;
+        el.value = d[k] || "";
+      });
+      updateCounts();
+    }
+
+    function bindInputs() {
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const handler = () => {
+          const d = getScenarioData();
+          d[el.dataset.key] = el.value;
+          saveState();
+        };
+        el.addEventListener("input", handler);
+        el.addEventListener("change", handler);
+      });
+    }
+
+    function isFilled(key) {
+      const v = (getScenarioData()[key] || "").trim();
+      return v.length > 0;
+    }
+
+    function updateCounts() {
+      const p1Done = PART1_ITEMS.filter(i => isFilled(`${i.id}_channel`) && isFilled(`${i.id}_rationale`)).length;
+      const p2aDone = PART2A_ITEMS.filter(i => isFilled(`${i.id}_notes`)).length;
+      const p2bDone = PART2B_ITEMS.filter(i => isFilled(`${i.id}_notes`)).length;
+      const p3Done = PART3_ITEMS.filter(i => isFilled(`${i.id}_notes`)).length;
+
+      document.getElementById("count-part1").textContent = `${p1Done}/5`;
+      document.getElementById("count-part2a").textContent = `${p2aDone}/5`;
+      document.getElementById("count-part2b").textContent = `${p2bDone}/6`;
+      document.getElementById("count-part3").textContent = `${p3Done}/3`;
+
+      const totalDone = p1Done + p2aDone + p2bDone + p3Done;
+      const total = 19;
+    }
+
+    // Tabs + URL hash support
+    function activateTab(tabName, updateHash = true) {
+      const validTabs = ["overview", "part1", "part2a", "part2b", "part3"];
+      const target = validTabs.includes(tabName) ? tabName : "overview";
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const isActive = b.dataset.tab === target;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", isActive ? "true" : "false");
+      });
+      document.querySelectorAll(".section-panel").forEach(p => {
+        p.classList.toggle("active", p.id === `panel-${target}`);
+      });
+      if (updateHash && window.location.hash !== `#${target}`) {
+        try {
+          history.replaceState(null, "", `#${target}`);
+        } catch {
+          window.location.hash = `#${target}`;
+        }
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        activateTab(btn.dataset.tab, true);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      activateTab(window.location.hash.replace(/^#/, ""), false);
+    });
+
+    activateTab(window.location.hash.replace(/^#/, ""), false);
+
+    renderPart1();
+    renderFactorCards("part2aContainer", PART2A_ITEMS, "Internal Factor");
+    renderFactorCards("part2bContainer", PART2B_ITEMS, "External Factor");
+    renderFactorCards("part3Container", PART3_ITEMS, "Decision Driver");
+    renderScenarioSelector();
+    bindInputs();
+    hydrateInputs();
+  </script>
+</body>
+</html>
